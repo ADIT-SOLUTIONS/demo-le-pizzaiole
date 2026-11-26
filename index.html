@@ -18,6 +18,8 @@
   body{margin:0;background:#FBF9F5 url('images/marble.jpg') center/cover fixed;-webkit-font-smoothing:antialiased;color:#17150F;}
   img{max-width:100%;display:block;}
   #burger{display:none;}
+  #t24-rail{scrollbar-width:none;}
+  #t24-rail::-webkit-scrollbar{display:none;}
   @media (max-width:899px){
     #primary-nav{display:none !important;}
     #burger{display:inline-flex !important;}
@@ -246,33 +248,104 @@
 
 <!-- ===================== TRAITEUR 24 ===================== -->
 <section id="traiteur" style="scroll-margin-top:82px;padding:clamp(70px,9vw,120px) 24px;">
-  <div style="max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:clamp(36px,5vw,72px);align-items:center;">
-    <div style="flex:1 1 340px;min-width:290px;display:flex;gap:16px;">
-      <div style="flex:1.4;border-radius:6px;overflow:hidden;box-shadow:0 26px 52px -30px rgba(23,21,15,0.5);">
-        <img src="images/distributeur.webp" alt="Distributeur Traiteur 24" style="width:100%;height:100%;object-fit:cover;">
+  <div style="max-width:1180px;margin:0 auto;">
+    <div style="display:flex;flex-wrap:wrap;gap:clamp(36px,5vw,72px);align-items:center;">
+      <div style="flex:1 1 340px;min-width:290px;display:flex;gap:16px;">
+        <div style="flex:1.4;border-radius:6px;overflow:hidden;box-shadow:0 26px 52px -30px rgba(23,21,15,0.5);">
+          <img src="images/distributeur.webp" alt="Distributeur Traiteur 24" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;border-radius:6px;overflow:hidden;box-shadow:0 26px 52px -30px rgba(23,21,15,0.5);">
+          <img src="images/distributeur-interieur.webp" alt="Plats et desserts du distributeur" style="width:100%;height:100%;object-fit:cover;">
+        </div>
       </div>
-      <div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;border-radius:6px;overflow:hidden;box-shadow:0 26px 52px -30px rgba(23,21,15,0.5);">
-        <img src="images/distributeur-interieur.webp" alt="Plats et desserts du distributeur" style="width:100%;height:100%;object-fit:cover;">
+      <div style="flex:1 1 380px;min-width:290px;">
+        <p style="margin:0 0 16px;font-family:Archivo;font-weight:700;font-size:12px;letter-spacing:0.24em;text-transform:uppercase;color:#C1352E;">24h / 24 · Le Bizet</p>
+        <h2 style="margin:0;font-family:'Cormorant Garamond';font-weight:600;font-size:clamp(32px,4.5vw,50px);line-height:1.04;color:#17150F;">Traiteur 24, nos plats à toute heure</h2>
+        <p style="margin:22px 0 0;max-width:480px;font-family:Archivo;font-weight:400;font-size:16px;line-height:1.62;color:#57534a;">En face de la pizzeria du Bizet, notre distributeur automatique vous sert des plats traiteur, des pâtes et des desserts maison, même quand la pizzeria est fermée.</p>
+        <div style="display:flex;gap:12px;align-items:flex-start;margin-top:24px;background:#fff;border:1px solid #EAE5DB;border-radius:5px;padding:14px 16px;max-width:480px;">
+          <span style="width:10px;height:10px;border-radius:50%;background:#1E7A46;margin-top:5px;flex-shrink:0;box-shadow:0 0 0 4px rgba(30,122,70,0.15);"></span>
+          <div>
+            <div id="t24-now-title" style="font-family:Archivo;font-weight:700;font-size:15px;color:#17150F;">{{ t24NowTitle }}</div>
+            <div id="t24-now-text" style="margin-top:3px;font-family:Archivo;font-weight:400;font-size:14.5px;line-height:1.45;color:#57534a;">{{ t24NowText }}</div>
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;">
+          <a href="traiteur-24.html" style="display:inline-flex;align-items:center;background:#C1352E;color:#fff;text-decoration:none;font-family:Archivo;font-weight:600;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;padding:15px 26px;border-radius:3px;" style-hover="background:#a62a24;">Voir tout le distributeur</a>
+          <a href="traiteur-24.html#mode-emploi" style="display:inline-flex;align-items:center;background:transparent;color:#17150F;text-decoration:none;font-family:Archivo;font-weight:600;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;padding:13.5px 24px;border-radius:3px;border:1.5px solid #17150F;" style-hover="background:#17150F;color:#fff;">Comment ça marche</a>
+        </div>
       </div>
     </div>
-    <div style="flex:1 1 380px;min-width:290px;">
-      <p style="margin:0 0 16px;font-family:Archivo;font-weight:700;font-size:12px;letter-spacing:0.24em;text-transform:uppercase;color:#C1352E;">24h / 24 · Le Bizet</p>
-      <h2 style="margin:0;font-family:'Cormorant Garamond';font-weight:600;font-size:clamp(32px,4.5vw,50px);line-height:1.04;color:#17150F;">Traiteur 24, <span style="font-style:italic;color:#1E7A46;">nos plats à toute heure.</span></h2>
-      <p style="margin:22px 0 0;max-width:480px;font-family:Archivo;font-weight:400;font-size:16px;line-height:1.62;color:#57534a;">Juste à côté du Bizet, notre distributeur automatique vous sert des plats traiteur, pâtes et desserts maison, même quand la pizzeria est fermée.</p>
-      <div style="display:flex;flex-direction:column;gap:12px;margin-top:26px;">
-        <div style="display:flex;align-items:center;gap:12px;">
-          <span style="width:7px;height:7px;background:#1E7A46;border-radius:50%;flex-shrink:0;"></span>
-          <span style="font-family:Archivo;font-weight:500;font-size:15px;color:#3a362e;">Disponible 24h/24, 7j/7</span>
+
+    <div style="margin-top:clamp(52px,7vw,84px);">
+      <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px;">
+        <div>
+          <p style="margin:0 0 10px;font-family:Archivo;font-weight:700;font-size:12px;letter-spacing:0.24em;text-transform:uppercase;color:#1E7A46;">Au distributeur</p>
+          <h3 style="margin:0;font-family:'Cormorant Garamond';font-weight:600;font-size:clamp(28px,3.4vw,36px);line-height:1.05;color:#17150F;">On y trouve souvent</h3>
         </div>
-        <div style="display:flex;align-items:center;gap:12px;">
-          <span style="width:7px;height:7px;background:#C1352E;border-radius:50%;flex-shrink:0;"></span>
-          <span style="font-family:Archivo;font-weight:500;font-size:15px;color:#3a362e;">Plats traiteur, pâtes &amp; desserts maison</span>
-        </div>
-        <div style="display:flex;align-items:center;gap:12px;">
-          <span style="width:7px;height:7px;background:#1E7A46;border-radius:50%;flex-shrink:0;"></span>
-          <span style="font-family:Archivo;font-weight:500;font-size:15px;color:#3a362e;">Sur la Place du Marché, à côté de la pizzeria</span>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button type="button" onClick="{{ railPrev }}" aria-label="Produits précédents" style="width:44px;height:44px;border-radius:50%;border:1.5px solid #17150F;background:transparent;cursor:pointer;font-family:Archivo;font-size:18px;line-height:1;color:#17150F;display:inline-flex;align-items:center;justify-content:center;" style-hover="background:#17150F;color:#fff;">&#8592;</button>
+          <button type="button" onClick="{{ railNext }}" aria-label="Produits suivants" style="width:44px;height:44px;border-radius:50%;border:1.5px solid #17150F;background:transparent;cursor:pointer;font-family:Archivo;font-size:18px;line-height:1;color:#17150F;display:inline-flex;align-items:center;justify-content:center;" style-hover="background:#17150F;color:#fff;">&#8594;</button>
         </div>
       </div>
+      <div id="t24-rail" style="display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 12px;">
+        <a href="traiteur-24.html#carbonara" style="flex:0 0 clamp(220px,23.6%,272px);scroll-snap-align:start;background:#fff;border:1px solid #EAE5DB;border-radius:5px;overflow:hidden;text-decoration:none;color:#17150F;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(23,21,15,0.03);" style-hover="box-shadow:0 20px 40px -26px rgba(23,21,15,0.35);border-color:#e0d9cb;">
+          <div style="aspect-ratio:4/3;overflow:hidden;background:#F4F0E7;"><img src="images/traiteur24/carbonara.webp" alt="Spaghetti carbonara" loading="lazy" style="width:100%;height:100%;object-fit:cover;"></div>
+          <div style="padding:15px 17px 17px;display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex:1;">
+            <h4 style="margin:0;font-family:Archivo;font-weight:700;font-size:15.5px;line-height:1.3;color:#17150F;">Spaghetti carbonara</h4>
+            <span style="font-family:'Cormorant Garamond';font-weight:600;font-size:21px;color:#C1352E;white-space:nowrap;">11,90 €</span>
+          </div>
+        </a>
+        <a href="traiteur-24.html#bolognaise" style="flex:0 0 clamp(220px,23.6%,272px);scroll-snap-align:start;background:#fff;border:1px solid #EAE5DB;border-radius:5px;overflow:hidden;text-decoration:none;color:#17150F;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(23,21,15,0.03);" style-hover="box-shadow:0 20px 40px -26px rgba(23,21,15,0.35);border-color:#e0d9cb;">
+          <div style="aspect-ratio:4/3;overflow:hidden;background:#F4F0E7;"><img src="images/traiteur24/bolognaise.webp" alt="Spaghetti bolognaise" loading="lazy" style="width:100%;height:100%;object-fit:cover;"></div>
+          <div style="padding:15px 17px 17px;display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex:1;">
+            <h4 style="margin:0;font-family:Archivo;font-weight:700;font-size:15.5px;line-height:1.3;color:#17150F;">Spaghetti bolognaise</h4>
+            <span style="font-family:'Cormorant Garamond';font-weight:600;font-size:21px;color:#C1352E;white-space:nowrap;">10,90 €</span>
+          </div>
+        </a>
+        <a href="traiteur-24.html#pesto" style="flex:0 0 clamp(220px,23.6%,272px);scroll-snap-align:start;background:#fff;border:1px solid #EAE5DB;border-radius:5px;overflow:hidden;text-decoration:none;color:#17150F;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(23,21,15,0.03);" style-hover="box-shadow:0 20px 40px -26px rgba(23,21,15,0.35);border-color:#e0d9cb;">
+          <div style="aspect-ratio:4/3;overflow:hidden;background:#F4F0E7;"><img src="images/traiteur24/pesto.webp" alt="Penne pesto burrata" loading="lazy" style="width:100%;height:100%;object-fit:cover;"></div>
+          <div style="padding:15px 17px 17px;display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex:1;">
+            <h4 style="margin:0;font-family:Archivo;font-weight:700;font-size:15.5px;line-height:1.3;color:#17150F;">Penne pesto burrata</h4>
+            <span style="font-family:'Cormorant Garamond';font-weight:600;font-size:21px;color:#C1352E;white-space:nowrap;">12,90 €</span>
+          </div>
+        </a>
+        <a href="traiteur-24.html#diablo" style="flex:0 0 clamp(220px,23.6%,272px);scroll-snap-align:start;background:#fff;border:1px solid #EAE5DB;border-radius:5px;overflow:hidden;text-decoration:none;color:#17150F;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(23,21,15,0.03);" style-hover="box-shadow:0 20px 40px -26px rgba(23,21,15,0.35);border-color:#e0d9cb;">
+          <div style="aspect-ratio:4/3;overflow:hidden;background:#F4F0E7;"><img src="images/traiteur24/diablo.webp" alt="Penne Diablo" loading="lazy" style="width:100%;height:100%;object-fit:cover;"></div>
+          <div style="padding:15px 17px 17px;display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex:1;">
+            <h4 style="margin:0;font-family:Archivo;font-weight:700;font-size:15.5px;line-height:1.3;color:#17150F;">Penne Diablo</h4>
+            <span style="font-family:Archivo;font-size:12px;font-weight:600;color:#8a6d1c;background:#FBF1CF;padding:2px 6px;border-radius:3px;white-space:nowrap;">[À COMPLÉTER : prix]</span>
+          </div>
+        </a>
+        <a href="traiteur-24.html#raviolis" style="flex:0 0 clamp(220px,23.6%,272px);scroll-snap-align:start;background:#fff;border:1px solid #EAE5DB;border-radius:5px;overflow:hidden;text-decoration:none;color:#17150F;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(23,21,15,0.03);" style-hover="box-shadow:0 20px 40px -26px rgba(23,21,15,0.35);border-color:#e0d9cb;">
+          <div style="aspect-ratio:4/3;overflow:hidden;background:#F4F0E7;"><img src="images/traiteur24/raviolis.webp" alt="Raviolis au saumon" loading="lazy" style="width:100%;height:100%;object-fit:cover;"></div>
+          <div style="padding:15px 17px 17px;display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex:1;">
+            <h4 style="margin:0;font-family:Archivo;font-weight:700;font-size:15.5px;line-height:1.3;color:#17150F;">Raviolis au saumon</h4>
+            <span style="font-family:'Cormorant Garamond';font-weight:600;font-size:21px;color:#C1352E;white-space:nowrap;">12,90 €</span>
+          </div>
+        </a>
+        <a href="traiteur-24.html#lasagne" style="flex:0 0 clamp(220px,23.6%,272px);scroll-snap-align:start;background:#fff;border:1px solid #EAE5DB;border-radius:5px;overflow:hidden;text-decoration:none;color:#17150F;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(23,21,15,0.03);" style-hover="box-shadow:0 20px 40px -26px rgba(23,21,15,0.35);border-color:#e0d9cb;">
+          <div style="aspect-ratio:4/3;overflow:hidden;background:#F4F0E7;"><img src="images/traiteur24/lasagne.webp" alt="Lasagne maison" loading="lazy" style="width:100%;height:100%;object-fit:cover;"></div>
+          <div style="padding:15px 17px 17px;display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex:1;">
+            <h4 style="margin:0;font-family:Archivo;font-weight:700;font-size:15.5px;line-height:1.3;color:#17150F;">Lasagne maison</h4>
+            <span style="font-family:'Cormorant Garamond';font-weight:600;font-size:21px;color:#C1352E;white-space:nowrap;">10,90 €</span>
+          </div>
+        </a>
+        <a href="traiteur-24.html#tira-bueno" style="flex:0 0 clamp(220px,23.6%,272px);scroll-snap-align:start;background:#fff;border:1px solid #EAE5DB;border-radius:5px;overflow:hidden;text-decoration:none;color:#17150F;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(23,21,15,0.03);" style-hover="box-shadow:0 20px 40px -26px rgba(23,21,15,0.35);border-color:#e0d9cb;">
+          <div style="aspect-ratio:4/3;overflow:hidden;background:#F4F0E7;"><img src="images/traiteur24/tira-bueno.webp" alt="Tiramisu Kinder Bueno" loading="lazy" style="width:100%;height:100%;object-fit:cover;"></div>
+          <div style="padding:15px 17px 17px;display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex:1;">
+            <h4 style="margin:0;font-family:Archivo;font-weight:700;font-size:15.5px;line-height:1.3;color:#17150F;">Tiramisu Kinder Bueno</h4>
+            <span style="font-family:'Cormorant Garamond';font-weight:600;font-size:21px;color:#C1352E;white-space:nowrap;">6,90 €</span>
+          </div>
+        </a>
+        <a href="traiteur-24.html#tira-oreo" style="flex:0 0 clamp(220px,23.6%,272px);scroll-snap-align:start;background:#fff;border:1px solid #EAE5DB;border-radius:5px;overflow:hidden;text-decoration:none;color:#17150F;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(23,21,15,0.03);" style-hover="box-shadow:0 20px 40px -26px rgba(23,21,15,0.35);border-color:#e0d9cb;">
+          <div style="aspect-ratio:4/3;overflow:hidden;background:#F4F0E7;"><img src="images/traiteur24/tira-oreo.webp" alt="Tiramisu Oreo" loading="lazy" style="width:100%;height:100%;object-fit:cover;"></div>
+          <div style="padding:15px 17px 17px;display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex:1;">
+            <h4 style="margin:0;font-family:Archivo;font-weight:700;font-size:15.5px;line-height:1.3;color:#17150F;">Tiramisu Oreo</h4>
+            <span style="font-family:Archivo;font-size:12px;font-weight:600;color:#8a6d1c;background:#FBF1CF;padding:2px 6px;border-radius:3px;white-space:nowrap;">[À COMPLÉTER : prix]</span>
+          </div>
+        </a>
+      </div>
+      <p style="margin:12px 0 0;font-family:Archivo;font-weight:400;font-size:13.5px;color:#6b665c;">L'assortiment change selon les jours. <a href="traiteur-24.html" style="color:#C1352E;font-weight:600;text-decoration:none;" style-hover="text-decoration:underline;">Voir les 24 produits</a></p>
     </div>
   </div>
 </section>
@@ -341,11 +414,28 @@ class Component extends DCLogic {
   state = { menuOpen: false };
   toggle = () => this.setState(s => ({ menuOpen: !s.menuOpen }));
   close = () => this.setState({ menuOpen: false });
+  // Traiteur 24 : bandeau « ouvert maintenant » (horaires du Bizet repris du pied de page) et flèches du carrousel
+  componentDidMount() { this.__t24 = setInterval(() => this.setState({ t24Tick: Date.now() }), 60000); }
+  componentWillUnmount() { clearInterval(this.__t24); }
+  railBy = (dir) => { const r = document.getElementById('t24-rail'); if (r) r.scrollBy({ left: dir * Math.max(240, r.clientWidth * 0.8), behavior: 'smooth' }); };
+  t24Now() {
+    const d = new Date(), min = d.getHours() * 60 + d.getMinutes(), day = d.getDay();
+    const fmt = m => Math.floor(m / 60) % 24 + ' h' + (m % 60 ? ' ' + String(m % 60).padStart(2, '0') : '');
+    const slots = [[720, 840], [1110, (day === 5 || day === 6) ? 1350 : 1320]];
+    const cur = slots.find(([a, b]) => min >= a && min < b);
+    if (cur) return { title: 'Distributeur ouvert, pizzeria ouverte', text: 'Il est ' + fmt(min) + '. Le distributeur est juste en face de la pizzeria, ouverte jusqu’à ' + fmt(cur[1]) + '.' };
+    const next = slots.find(([a]) => min < a);
+    return { title: 'Distributeur ouvert, il est ' + fmt(min), text: (next ? 'La pizzeria rouvre à ' + fmt(next[0]) : 'La pizzeria rouvre demain à 12 h') + '. Le distributeur, lui, ne ferme jamais.' };
+  }
   renderVals() {
     const open = this.state.menuOpen;
     return {
       toggleMenu: this.toggle,
       closeMenu: this.close,
+      railPrev: () => this.railBy(-1),
+      railNext: () => this.railBy(1),
+      t24NowTitle: this.t24Now().title,
+      t24NowText: this.t24Now().text,
       mobileMenuStyle: {
         display: open ? 'flex' : 'none',
         flexDirection: 'column',
