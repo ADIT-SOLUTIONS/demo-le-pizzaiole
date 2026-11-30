@@ -36,6 +36,27 @@ window.T24 = (function(){
     {id:'mousse', nom:'Mousse au chocolat', cat:'desserts', prix:null, img:'mousse', forme:'pot'},
     {id:'fraises', nom:'Ravier de fraises', cat:'desserts', prix:null, detail:'En saison.', img:null, forme:'pot'}
   ];
+  /* Stock d'exemple pour la maquette (2026-11-30, option B) : quantité dans la machine, 0 = épuisé,
+     produit absent de la liste = pas dans la machine en ce moment (il n'est pas affiché).
+     Sur le vrai site, le stock viendrait de la machine (réseau Traiteur 24, BV Vobis) [À CONFIRMER avec Anthony]. */
+  const STOCK = {
+    carbonara:4, bolognaise:0, pesto:2, diablo:3, cremosa:4, raviolis:1, 'scampi-curry':3,
+    macaroni:2, lasagne:3, 'lasagne-cuire':3,
+    cassolette:2, chicons:3,
+    chickencheese:4, bicky:5,
+    'tira-cafe':3, 'tira-bueno':5, 'tira-oreo':0, 'tira-speculoos':2, cookies:0, mousse:0
+  }; // 16 disponibles et 4 épuisés : des rangées pleines sur ordinateur (4 colonnes)
+  const MAJ_AVANT = 2; // minutes : « Mis à jour à » = l'heure actuelle moins 2 minutes
+  P.forEach(p=>{ p.stock = (p.id in STOCK) ? STOCK[p.id] : null; });
+  const dispo = () => P.filter(p=>p.stock>0);
+  const epuises = () => P.filter(p=>p.stock===0);
+  function majTexte(d){ d = new Date((d||new Date()).getTime() - MAJ_AVANT*60000); return 'Mis à jour à '+fmtH(d.getHours()*60+d.getMinutes()); }
+  const stockPill = p => p.stock>2 ? `<span class="t24-stock">${p.stock} en stock</span>` : `<span class="t24-stock low">Plus que ${p.stock}</span>`;
+  function stockBox(p){
+    if(p.stock>0) return `<div class="t24-instock"><span class="t24-dot pulse"></span><span><b>Encore ${p.stock} au distributeur</b>${majTexte()}</span></div>`;
+    return `<div class="t24-instock out"><span class="t24-dot off"></span><span><b>${p.stock===0?'Épuisé pour l’instant':'Pas au distributeur en ce moment'}</b>${majTexte()}</span></div>`;
+  }
+
   const byId = Object.fromEntries(P.map(p=>[p.id,p]));
   const catName = id => (CATS.find(c=>c.id===id)||{}).nom || id;
   const esc = s => String(s).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -55,9 +76,11 @@ window.T24 = (function(){
     d = d || new Date();
     const min = d.getHours()*60+d.getMinutes(), slots = bizetSlots(d.getDay());
     const cur = slots.find(([a,b])=>min>=a&&min<b);
-    if(cur) return {open:true, title:'Distributeur ouvert, pizzeria ouverte', text:'Il est '+fmtH(min)+'. Le distributeur est juste en face de la pizzeria, ouverte jusqu’à '+fmtH(cur[1])+'.'};
+    const n = dispo().length;
+    const debut = 'Il est '+fmtH(min)+'. La liste ci-dessous suit le stock de la machine. ';
+    if(cur) return {open:true, title:'Distributeur ouvert, '+n+' produits disponibles', text:debut+'La pizzeria, juste en face, est ouverte jusqu’à '+fmtH(cur[1])+'.'};
     const next = slots.find(([a])=>min<a);
-    return {open:false, title:'Distributeur ouvert, il est '+fmtH(min), text:(next?'La pizzeria rouvre à '+fmtH(next[0]):'La pizzeria rouvre demain à 12 h')+'. Le distributeur, lui, ne ferme jamais.'};
+    return {open:false, title:'Distributeur ouvert, '+n+' produits disponibles', text:debut+(next?'La pizzeria rouvre à '+fmtH(next[0]):'La pizzeria rouvre demain à 12 h')+'.'};
   }
   function renderNow(el){ if(!el) return; const s = nowStatus(); el.innerHTML = `<span class="t24-dot"></span><span><b>${esc(s.title)}</b>${esc(s.text)}</span>`; }
 
@@ -84,6 +107,7 @@ window.T24 = (function(){
         <h3 id="t24-fiche-t">${esc(p.nom)}${p.badge?` <span class="t24-badge">${p.badge}</span>`:''}</h3>
         <div class="t24-fiche-pz">${prix(p)}</div>
         ${p.detail||p.detailPh?`<p class="t24-fiche-dt">${p.detail?esc(p.detail):''}${p.detailPh?' '+ph(p.detailPh):''}</p>`:''}
+        ${stockBox(p)}
         <dl>
           <dt>${froid?'À déguster':'Réchauffage'}</dt><dd>${froid?'Frais, tel quel.':'Au micro-ondes, quelques minutes. '+ph('durée')}</dd>
           <dt>Conservation</dt><dd>Date limite indiquée sur l'étiquette.</dd>
@@ -106,8 +130,15 @@ window.T24 = (function(){
 
   function card(p){
     return `<button type="button" class="t24-card" data-pid="${p.id}">
-      <div class="t24-card-im">${p.img?`<img src="${imgSrc(p)}" alt="" loading="lazy">`:noImg('Photo à venir')}</div>
+      <div class="t24-card-im">${p.img?`<img src="${imgSrc(p)}" alt="" loading="lazy">`:noImg('Photo à venir')}${p.stock>0?stockPill(p):''}</div>
       <div class="t24-card-bd"><span class="t24-card-nm">${esc(p.nom)}${p.badge?` <span class="t24-badge">${p.badge}</span>`:''}</span>${p.detail?`<span class="t24-card-dt">${esc(p.detail)}</span>`:''}<span class="t24-card-pz">${prix(p)}</span></div>
+    </button>`;
+  }
+  /* Produit épuisé : carte compacte grisée, sous la grille */
+  function outCard(p){
+    return `<button type="button" class="t24-out" data-pid="${p.id}">
+      <span class="t24-out-im">${p.img?`<img src="${imgSrc(p)}" alt="" loading="lazy">`:''}</span>
+      <span class="t24-out-tx"><span class="t24-out-nm">${esc(p.nom)}</span><span class="t24-out-st">Épuisé</span></span>
     </button>`;
   }
 
@@ -118,5 +149,5 @@ window.T24 = (function(){
     document.querySelectorAll('[data-t24-now]').forEach(el=>{ renderNow(el); setInterval(()=>renderNow(el), 60000); });
   });
 
-  return {CATS, P, byId, catName, esc, ph, imgSrc, noImg, prix, openFiche, card, nowStatus};
+  return {CATS, P, byId, catName, esc, ph, imgSrc, noImg, prix, openFiche, card, outCard, dispo, epuises, majTexte, nowStatus};
 })();

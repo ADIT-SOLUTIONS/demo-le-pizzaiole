@@ -45,7 +45,7 @@
       <p class="t24-p">Pâtes, plats traiteur et desserts préparés par Le Pizzaiole, à emporter 24h/24 et 7j/7 au distributeur de la place du Marché, en face de la pizzeria du Bizet.</p>
       <div class="t24-now" data-t24-now></div>
       <div class="t24-btns">
-        <a class="t24-btn" href="#produits">Voir les produits</a>
+        <a class="t24-btn" href="#produits">Voir les plats disponibles</a>
         <a class="t24-btn ghost" href="#mode-emploi">Comment ça marche</a>
       </div>
     </div>
@@ -55,11 +55,16 @@
 
 <section class="t24-sec" id="produits" style="padding-top:clamp(30px,4vw,56px);">
   <div class="t24-wrap">
-    <p class="t24-eyebrow">Au distributeur</p>
-    <h2 class="t24-h2">Ce qu'on y trouve</h2>
-    <p class="t24-p">L'assortiment change selon les jours. Touchez un produit pour voir sa fiche.</p>
+    <p class="t24-eyebrow">En direct du distributeur</p>
+    <h2 class="t24-h2">Disponible maintenant</h2>
+    <p class="t24-p">Les plats qui sont dans le distributeur en ce moment. La liste suit les ventes de la machine. Touchez un plat pour voir sa fiche.</p>
+    <div class="t24-live" id="t24-live"></div>
     <div class="t24-tabs" role="tablist" aria-label="Catégories" id="t24-tabs"></div>
     <div class="t24-grid" id="t24-grid"></div>
+    <div id="t24-outs-wrap">
+      <p class="t24-sub">Épuisés pour l'instant</p>
+      <div class="t24-outs" id="t24-outs"></div>
+    </div>
   </div>
 </section>
 
@@ -152,16 +157,24 @@
 </footer>
 <script>
 (function(){
-  const {CATS, P, card} = T24;
+  const {CATS, card, outCard, dispo, epuises, majTexte} = T24;
   let cat = 'all';
   const tabs = document.getElementById('t24-tabs'), grid = document.getElementById('t24-grid');
+  const live = document.getElementById('t24-live'), outsWrap = document.getElementById('t24-outs-wrap'), outs = document.getElementById('t24-outs');
   function render(){
+    const inCat = p => cat==='all'||p.cat===cat;
     tabs.innerHTML = [{id:'all', nom:'Tout'}, ...CATS].map(c=>`<button type="button" role="tab" data-c="${c.id}" aria-selected="${c.id===cat}">${c.nom}</button>`).join('');
-    const list = P.filter(p=>cat==='all'||p.cat===cat).slice().sort((a,b)=>(b.img?1:0)-(a.img?1:0));
-    grid.innerHTML = list.map(card).join('');
+    const list = dispo().filter(inCat).sort((a,b)=>(b.img?1:0)-(a.img?1:0));
+    grid.innerHTML = list.length ? list.map(card).join('') : '<p class="t24-empty">Rien dans cette catégorie en ce moment.</p>';
+    const vides = epuises().filter(inCat);
+    outsWrap.hidden = !vides.length;
+    outs.innerHTML = vides.map(outCard).join('');
+  }
+  function renderLive(){
+    live.innerHTML = `<span class="t24-dot pulse"></span><b>En direct</b><span class="sep"></span><span>${dispo().length} produits disponibles</span><span class="sep"></span><span>${majTexte()}</span>`;
   }
   tabs.addEventListener('click', e=>{ const b = e.target.closest('button'); if(!b) return; cat = b.dataset.c; render(); });
-  render();
+  render(); renderLive(); setInterval(renderLive, 60000);
 })();
 </script>
 </body>
