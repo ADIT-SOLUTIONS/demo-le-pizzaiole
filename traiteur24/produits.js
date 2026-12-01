@@ -46,11 +46,13 @@ window.T24 = (function(){
     chickencheese:4, bicky:5,
     'tira-cafe':3, 'tira-bueno':5, 'tira-oreo':0, 'tira-speculoos':2, cookies:0, mousse:0
   }; // 16 disponibles et 4 épuisés : des rangées pleines sur ordinateur (4 colonnes)
-  const MAJ_AVANT = 2; // minutes : « Mis à jour à » = l'heure actuelle moins 2 minutes
+  const MAJ_AVANT = 2; // minutes : « Mis à jour à » = l'heure d'ouverture de la page moins 2 minutes
+  // Heure figée au chargement : le bandeau et les fiches affichent toujours la même heure de mise à jour
+  const MAJ = new Date(Date.now() - MAJ_AVANT*60000);
   P.forEach(p=>{ p.stock = (p.id in STOCK) ? STOCK[p.id] : null; });
   const dispo = () => P.filter(p=>p.stock>0);
   const epuises = () => P.filter(p=>p.stock===0);
-  function majTexte(d){ d = new Date((d||new Date()).getTime() - MAJ_AVANT*60000); return 'Mis à jour à '+fmtH(d.getHours()*60+d.getMinutes()); }
+  function majTexte(){ return 'Mis à jour à '+fmtH(MAJ.getHours()*60+MAJ.getMinutes()); }
   const stockPill = p => p.stock>2 ? `<span class="t24-stock">${p.stock} en stock</span>` : `<span class="t24-stock low">Plus que ${p.stock}</span>`;
   function stockBox(p){
     if(p.stock>0) return `<div class="t24-instock"><span class="t24-dot pulse"></span><span><b>Encore ${p.stock} au distributeur</b>${majTexte()}</span></div>`;
