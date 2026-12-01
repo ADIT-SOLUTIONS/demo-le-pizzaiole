@@ -103,7 +103,7 @@ window.T24 = (function(){
       <button class="t24-x" type="button" aria-label="Fermer">×</button>
       <div class="t24-fiche-im">${p.img?`<img src="${imgSrc(p)}" alt="${esc(p.nom)}">`:noImg('Photo à venir')}</div>
       <div class="t24-fiche-bd">
-        <p class="t24-eyebrow">${catName(p.cat)} · Traiteur 24</p>
+        <p class="t24-eyebrow">${catName(p.cat)} · Distributeur</p>
         <h3 id="t24-fiche-t">${esc(p.nom)}${p.badge?` <span class="t24-badge">${p.badge}</span>`:''}</h3>
         <div class="t24-fiche-pz">${prix(p)}</div>
         ${p.detail||p.detailPh?`<p class="t24-fiche-dt">${p.detail?esc(p.detail):''}${p.detailPh?' '+ph(p.detailPh):''}</p>`:''}
