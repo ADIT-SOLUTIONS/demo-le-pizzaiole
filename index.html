@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Le Pizzaiole, pizzas artisanales cuites au feu de bois</title>
 <script src="./support.js"></script>
+<link rel="stylesheet" href="pizzas3d/pizzas3d.css">
+<script src="pizzas3d/pizzas3d.js" defer></script>
 </head>
 <body>
 <x-dc>
@@ -112,52 +114,12 @@
       <p style="margin:18px 0 0;font-family:Archivo;font-weight:400;font-size:16px;line-height:1.6;color:#57534a;">Un aperçu de la maison. Base tomates San Marzano &amp; mozzarella fior di latte.</p>
     </div>
 
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;">
-      <div style="background:#fff;border:1px solid #EAE5DB;border-radius:5px;padding:24px 24px 22px;box-shadow:0 1px 2px rgba(23,21,15,0.03);" style-hover="box-shadow:0 20px 40px -26px rgba(23,21,15,0.35);border-color:#e0d9cb;">
-        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;">
-          <h3 style="margin:0;font-family:Archivo;font-weight:700;font-size:17px;color:#17150F;">Pizzaiole</h3>
-          <span style="font-family:'Cormorant Garamond';font-weight:600;font-size:21px;color:#C1352E;white-space:nowrap;">15 €</span>
-        </div>
-        <span style="display:inline-block;margin:9px 0 10px;font-family:Archivo;font-weight:700;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:#1E7A46;">La signature</span>
-        <p style="margin:0;font-family:Archivo;font-weight:400;font-size:14px;line-height:1.55;color:#6b665c;">Oignon, parmesan, jambon de Parme, roquette, burrata, olives noires.</p>
-      </div>
-      <div style="background:#fff;border:1px solid #EAE5DB;border-radius:5px;padding:24px;box-shadow:0 1px 2px rgba(23,21,15,0.03);" style-hover="box-shadow:0 20px 40px -26px rgba(23,21,15,0.35);border-color:#e0d9cb;">
-        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;">
-          <h3 style="margin:0;font-family:Archivo;font-weight:700;font-size:17px;color:#17150F;">Capra-Miele</h3>
-          <span style="font-family:'Cormorant Garamond';font-weight:600;font-size:21px;color:#C1352E;white-space:nowrap;">14,50 €</span>
-        </div>
-        <p style="margin:12px 0 0;font-family:Archivo;font-weight:400;font-size:14px;line-height:1.55;color:#6b665c;">Chèvre affiné, jambon italien, oignons, miel, olives noires.</p>
-      </div>
-      <div style="background:#fff;border:1px solid #EAE5DB;border-radius:5px;padding:24px;box-shadow:0 1px 2px rgba(23,21,15,0.03);" style-hover="box-shadow:0 20px 40px -26px rgba(23,21,15,0.35);border-color:#e0d9cb;">
-        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;">
-          <h3 style="margin:0;font-family:Archivo;font-weight:700;font-size:17px;color:#17150F;">Pistacchio</h3>
-          <span style="font-family:'Cormorant Garamond';font-weight:600;font-size:21px;color:#C1352E;white-space:nowrap;">15,50 €</span>
-        </div>
-        <p style="margin:12px 0 0;font-family:Archivo;font-weight:400;font-size:14px;line-height:1.55;color:#6b665c;">Pesto pistache, mortadelle à la pistache, roquette, éclats de pistache, zeste de citron.</p>
-      </div>
-      <div style="background:#fff;border:1px solid #EAE5DB;border-radius:5px;padding:24px;box-shadow:0 1px 2px rgba(23,21,15,0.03);" style-hover="box-shadow:0 20px 40px -26px rgba(23,21,15,0.35);border-color:#e0d9cb;">
-        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;">
-          <h3 style="margin:0;font-family:Archivo;font-weight:700;font-size:17px;color:#17150F;">Diavola</h3>
-          <span style="font-family:'Cormorant Garamond';font-weight:600;font-size:21px;color:#C1352E;white-space:nowrap;">13,50 €</span>
-        </div>
-        <p style="margin:12px 0 0;font-family:Archivo;font-weight:400;font-size:14px;line-height:1.55;color:#6b665c;">Spianatta piccante (chorizo italien), oignons, olives noires.</p>
-      </div>
-      <div style="background:#fff;border:1px solid #EAE5DB;border-radius:5px;padding:24px;box-shadow:0 1px 2px rgba(23,21,15,0.03);" style-hover="box-shadow:0 20px 40px -26px rgba(23,21,15,0.35);border-color:#e0d9cb;">
-        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;">
-          <h3 style="margin:0;font-family:Archivo;font-weight:700;font-size:17px;color:#17150F;">Salmone</h3>
-          <span style="font-family:'Cormorant Garamond';font-weight:600;font-size:21px;color:#C1352E;white-space:nowrap;">15 €</span>
-        </div>
-        <p style="margin:12px 0 0;font-family:Archivo;font-weight:400;font-size:14px;line-height:1.55;color:#6b665c;">Crème fraîche, saumon fumé, roquette, aneth, zeste de citron.</p>
-      </div>
-      <div style="background:#fff;border:1px solid #EAE5DB;border-radius:5px;padding:24px;box-shadow:0 1px 2px rgba(23,21,15,0.03);" style-hover="box-shadow:0 20px 40px -26px rgba(23,21,15,0.35);border-color:#e0d9cb;">
-        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;">
-          <h3 style="margin:0;font-family:Archivo;font-weight:700;font-size:17px;color:#17150F;">Montagna</h3>
-          <span style="font-family:'Cormorant Garamond';font-weight:600;font-size:21px;color:#C1352E;white-space:nowrap;">15 €</span>
-        </div>
-        <p style="margin:12px 0 0;font-family:Archivo;font-weight:400;font-size:14px;line-height:1.55;color:#6b665c;">Base crème, jambon italien, Fontina D.O.P., rondelles de pommes de terre, oignons.</p>
-      </div>
-    </div>
+  </div>
 
+  <!-- Plateau des pizzas signatures : construit par pizzas3d/pizzas3d.js -->
+  <div id="pz3d"></div>
+
+  <div style="max-width:1180px;margin:0 auto;">
     <div style="display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-top:40px;">
       <span style="display:inline-flex;padding:8px 15px;border:1px solid #ddd6c8;border-radius:100px;font-family:Archivo;font-size:11.5px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#57534a;background:rgba(255,255,255,0.5);">Pizzas</span>
       <span style="display:inline-flex;padding:8px 15px;border:1px solid #ddd6c8;border-radius:100px;font-family:Archivo;font-size:11.5px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#57534a;background:rgba(255,255,255,0.5);">Creazione dello Chef</span>
