@@ -118,8 +118,8 @@
         it.root.classList.toggle('is-front', e > 0.5);
       });
     }
-    // rotation lente au départ et à l'arrivée, comme un plateau lourd (environ une seconde par pizza)
-    function ease(t) { return t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2; }
+    // rotation douce au départ et à l'arrivée, comme un plateau lourd (environ une seconde par pizza)
+    function ease(t) { return (1 - Math.cos(Math.PI * t)) / 2; }
     function tick(now) {
       raf = 0;
       if (!anim) return;
@@ -178,9 +178,8 @@
         floats.appendChild(f);
       });
       placeFloats();
-      requestAnimationFrame(function () { requestAnimationFrame(function () {
-        [].forEach.call(floats.children, function (f) { if (!f.classList.contains('is-out')) f.classList.add('is-in'); });
-      }); });
+      void floats.offsetWidth; // fixe l'état de départ avant de lancer l'arrivée (sinon pas de transition)
+      [].forEach.call(floats.children, function (f) { if (!f.classList.contains('is-out')) f.classList.add('is-in'); });
     }
 
     function go(k, opts) {
