@@ -160,7 +160,9 @@
         f.style.setProperty('--fy', (-s.y * G.A * 0.75) + 'px');
       });
     }
-    function setFloats(p) {
+    // retard : les ingrédients arrivent en même temps que la pizza (plus tard à l'arrivée du plateau à l'écran)
+    function setFloats(p, retard) {
+      retard = reduit ? 0 : (retard == null ? 0.42 : retard);
       [].slice.call(floats.children).forEach(function (f) {
         if (f.classList.contains('is-out')) return;
         f.classList.remove('is-in'); f.classList.add('is-out');
@@ -170,7 +172,7 @@
         var s = SLOTS[j], f = el('div', 'pz-float');
         f.dataset.slot = j;
         f.style.setProperty('--r', s.r + 'deg');
-        f.style.setProperty('--d', (0.22 + j * 0.1) + 's');
+        f.style.setProperty('--d', (retard + j * 0.09) + 's');
         f.style.setProperty('--bob', (3.4 + j * 0.65) + 's');
         f.innerHTML = '<img src="' + IMG + 'ingredients/' + n + '.webp" alt="" draggable="false">';
         floats.appendChild(f);
@@ -259,7 +261,7 @@
       if (revealed) return;
       revealed = true; root.classList.add('is-revealed');
       setTimeout(function () { root.classList.add('is-shown'); }, 1400);
-      setFloats(PIZZAS[mod(pos, N)]);
+      setFloats(PIZZAS[mod(pos, N)], 0.8);
       animate();
     }
     if ('IntersectionObserver' in window) {
