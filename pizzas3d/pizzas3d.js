@@ -211,20 +211,28 @@
     if (!reduit) { cur = 1.15 * STEP; }
     window.addEventListener('resize', layout);
     layout();
+    // rotation automatique toutes les 5,6 s, comptées depuis l'arrivée du plateau à l'écran (et non depuis le
+    // chargement de la page) : la première ne tombe jamais pendant la rotation d'arrivée ; elle s'arrête dès que
+    // le visiteur touche au plateau
+    function planifier() {
+      setTimeout(function () {
+        if (touched) return;
+        if (visible && !document.hidden && !drag) go(pos + 1);
+        planifier();
+      }, 5600);
+    }
     function reveal() {
       if (revealed) return;
       revealed = true; root.classList.add('is-revealed');
       setTimeout(function () { root.classList.add('is-shown'); }, 1500);
       animate();
+      if (!reduit) planifier();
     }
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (entries) {
         entries.forEach(function (en) { visible = en.isIntersecting; if (visible) reveal(); });
       }, { threshold: 0.35 }).observe(root);
     } else { reveal(); }
-    if (!reduit) {
-      setInterval(function () { if (!touched && visible && !document.hidden && !drag) go(pos + 1); }, 5600);
-    }
   }
 
   function attendre() {
