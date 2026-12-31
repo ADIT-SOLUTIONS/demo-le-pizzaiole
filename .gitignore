@@ -3,3 +3,7 @@ uploads/
 *-print-*.dc.html
 .thumbnail
 .claude/
+
+# Outils locaux (enregistrement vidéo)
+node_modules/
+exports/
